@@ -3,12 +3,8 @@ package com.commando.appy
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -76,13 +72,9 @@ fun Button_Sajda(
     onAddSajda: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Button(
+    ClickFeedbackButton(
         onClick = onAddSajda,
-        shape = RoundedCornerShape(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White
-        ),
-        border = BorderStroke(3.dp, Color.Black),
+        cooldownMs = 300L,
         modifier = modifier
     ) {
         Text(
@@ -95,13 +87,8 @@ fun Button_Sajda(
 
 @Composable
 fun Clear() {
-    Button(
+    ClickFeedbackButton(
         onClick = { sajda = 0 },
-        shape = RoundedCornerShape(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White
-        ),
-        border = BorderStroke(3.dp, Color.Black),
         modifier = Modifier
             .fillMaxWidth()
             .height(56.dp)
