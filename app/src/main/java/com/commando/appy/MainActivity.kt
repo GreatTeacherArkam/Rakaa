@@ -5,23 +5,18 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-
+import androidx.compose.ui.unit.sp
 
 var sajda by mutableIntStateOf(0)
 
@@ -36,19 +31,42 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun PrayerCounterScreen() {
-
     Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        modifier = Modifier
+            .fillMaxSize()
+            .systemBarsPadding()
+            .padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         ShowRakaa(rakaa = sajda / 2)
 
         Button_Sajda(
             sajda = sajda,
-            onAddSajda = { sajda += 1 }
+            onAddSajda = { sajda += 1 },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
         )
+
         Clear()
+    }
+}
+
+@Composable
+fun ShowRakaa(rakaa: Int) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(3.dp, Color.Black)
+            .padding(56.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "عدد الركعات $rakaa",
+            color = Color.Black,
+            fontSize = 22.sp,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
@@ -56,6 +74,7 @@ fun PrayerCounterScreen() {
 fun Button_Sajda(
     sajda: Int,
     onAddSajda: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Button(
         onClick = onAddSajda,
@@ -63,27 +82,13 @@ fun Button_Sajda(
         colors = ButtonDefaults.buttonColors(
             containerColor = Color.White
         ),
-        border = BorderStroke(3.dp, Color.Black)
+        border = BorderStroke(3.dp, Color.Black),
+        modifier = modifier
     ) {
         Text(
             text = "أضف سجدة $sajda",
             color = Color.Black,
-            modifier = Modifier.padding(16.dp)
-        )
-    }
-}
-
-@Composable
-fun ShowRakaa(rakaa: Int) {
-    Column(
-        modifier = Modifier
-            .padding(6.dp)
-            .border(3.dp, Color.Black)
-    ) {
-        Text(
-            text = "عدد الركعات $rakaa",
-            color = Color.Black,
-            modifier = Modifier.padding(16.dp)
+            fontSize = 28.sp
         )
     }
 }
@@ -97,12 +102,14 @@ fun Clear() {
             containerColor = Color.White
         ),
         border = BorderStroke(3.dp, Color.Black),
-        modifier = Modifier.padding(top = 62.dp) // Adds space only above the button
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp)
     ) {
         Text(
             text = "مسح",
             color = Color.Black,
-            modifier = Modifier.padding(16.dp)
+            fontSize = 18.sp
         )
     }
 }
